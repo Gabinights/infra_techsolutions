@@ -17,3 +17,4 @@ ansible/group_vars/all/vault.yml
 
 # Ficheiros temporários do Ansible
 *.retry
+.direnv/
