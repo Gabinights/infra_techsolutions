@@ -32,6 +32,13 @@
     proto: tcp
   when: inventory_hostname == 'vm1-app'
 
+- name: Permitir acesso HTTPS ao Uptime Kuma (8443)
+  community.general.ufw:
+    rule: allow
+    port: '8443'
+    proto: tcp
+  when: "'app_servers' in group_names"
+
 # ----------------------------------------------------
 # Regras Específicas para a VM 2 (Servidor de Base de Dados)
 # ----------------------------------------------------
