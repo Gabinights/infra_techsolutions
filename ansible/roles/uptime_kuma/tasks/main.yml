@@ -1,0 +1,22 @@
+---
+- name: Criar diretório para o Uptime Kuma
+  ansible.builtin.file:
+    path: /opt/uptime-kuma
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Copiar ficheiro compose.yml do Uptime Kuma
+  ansible.builtin.copy:
+    src: compose.yml
+    dest: /opt/uptime-kuma/compose.yml
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Iniciar o contentor Uptime Kuma com Docker Compose
+  ansible.builtin.command:
+    cmd: docker compose -f /opt/uptime-kuma/compose.yml up -d
+  register: kuma_up
+  changed_when: "'Started' in kuma_up.stderr or 'Created' in kuma_up.stderr"
