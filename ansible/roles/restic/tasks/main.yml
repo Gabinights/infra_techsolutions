@@ -27,7 +27,7 @@
       fi
 
       # Efetua o dump da base de dados e envia diretamente encriptado para o Restic
-      pg_dump -U postgres openproject | restic backup --stdin --stdin-filename openproject_db.sql
+      sudo -u postgres pg_dump openproject | restic backup --stdin --stdin-filename openproject_db.sql
 
       # Aplica política de retenção (mantém os últimos 7 backups)
       restic forget --keep-last 7 --prune
