@@ -15,7 +15,7 @@ O projeto simula um ambiente de suporte à gestão de projetos recorrendo a virt
 | R03 | Persistência de dados através de volumes Docker mapeados no host. | ✅ Concluído |
 | R04 | Acesso remoto SSH restrito a chaves públicas com desativação de passwords e root. | ✅ Concluído |
 | R05 | Regras estritas de Firewall (UFW) em ambas as VMs (política deny incoming). | ✅ Concluído |
-| R06 | Monitorização de conectividade e serviços em tempo real via Uptime Kuma. | 🔄 Em curso |
+| R06 | Monitorização de conectividade e serviços em tempo real via Uptime Kuma. | ✅ Concluído |
 | R07 | Rotinas de backup incremental cifrado (AES-256) via Restic com script automatizado. | ✅ Concluído |
 | R08 | Reprodutibilidade total da infraestrutura via Vagrantfile e playbooks Ansible. | ✅ Concluído |
 
